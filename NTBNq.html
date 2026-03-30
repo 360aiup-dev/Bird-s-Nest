@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>越南芽莊燕窩 試飲問券</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700;900&display=swap');
+
+    :root {
+      --burgundy: #900020;
+      --gold: #d4af37;
+      --bg-dark: #0a0a0a;
+      --container-bg: #141414;
+      --text-main: #fdfbf7;
+      --text-muted: #a0a0a0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    .royal-container {
+      max-width: 800px;
+      margin: 20px auto;
+      background-color: var(--container-bg);
+      border: 4px double var(--gold);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+      padding: 40px;
+    }
+
+    /* Banner 圖片設定 */
+    .royal-banner {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      margin-bottom: 30px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      display: block;
+    }
+
+    .royal-header {
+      text-align: center;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 30px;
+      margin-bottom: 30px;
+    }
+
+    .royal-title {
+      color: var(--gold);
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: 4px;
+      margin-bottom: 10px;
+    }
+
+    .royal-subtitle {
+      color: var(--text-main);
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+
+    .royal-desc {
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .form-group {
+      margin-bottom: 35px;
+    }
+
+    .form-label {
+      display: block;
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 15px;
+      letter-spacing: 1px;
+    }
+
+    .required-mark {
+      color: #ff4d4d;
+      margin-left: 4px;
+    }
+
+    .text-input {
+      width: 100%;
+      background-color: #ffffff;
+      border: 1px solid #444;
+      border-radius: 4px;
+      padding: 12px;
+      font-size: 16px;
+      font-family: inherit;
+      color: #000000;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.3);
+    }
+
+    .options-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-left: 5px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      font-size: 16px;
+      cursor: pointer;
+      color: #cccccc;
+      transition: color 0.2s;
+    }
+
+    .option-label:hover {
+      color: var(--gold);
+    }
+
+    input[type="radio"], input[type="checkbox"] {
+      accent-color: var(--gold);
+      width: 18px;
+      height: 18px;
+      margin-right: 12px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .other-text-input {
+      margin-left: 10px;
+      width: calc(100% - 100px);
+      border: 1px solid #444;
+      border-radius: 4px;
+      background-color: #ffffff;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 16px;
+      color: #000000;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .other-text-input:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.3);
+    }
+
+    textarea.text-input {
+      background-color: #ffffff;
+      color: #000000;
+      padding: 15px;
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    textarea.text-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.3);
+    }
+
+    .submit-btn {
+      width: 100%;
+      background-color: var(--gold);
+      color: #000;
+      border: 2px solid var(--gold);
+      padding: 18px;
+      font-size: 20px;
+      font-weight: bold;
+      letter-spacing: 4px;
+      font-family: 'Noto Sans TC', sans-serif;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 20px;
+    }
+
+    .submit-btn:hover {
+      background-color: #b5952f;
+      border-color: #b5952f;
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    /* 成功送出後的畫面 */
+    #success-message {
+      display: none;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    #success-message h2 {
+      color: var(--gold);
+      font-size: 32px;
+      margin-bottom: 20px;
+      letter-spacing: 2px;
+    }
+
+    #success-message p {
+      color: var(--text-muted);
+      font-size: 18px;
+    }
+
+    @media (max-width: 600px) {
+      .royal-container { padding: 25px 15px; }
+      .royal-title { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="royal-container">
+    
+    <!-- 表單區塊 -->
+    <div id="form-content">
+      
+      <!-- 頂部圖片 (改用 Google 直連伺服器無白邊，並加入雙重保險備援機制) -->
+      <img 
+        src="https://lh3.googleusercontent.com/d/1unGP12iAYd1RPfKqggi1AYCp5WJeRLnq=w1200" 
+        alt="越南芽莊燕窩" 
+        class="royal-banner"
+        onerror="if(this.src.indexOf('thumbnail') === -1) { this.src='https://drive.google.com/thumbnail?id=1unGP12iAYd1RPfKqggi1AYCp5WJeRLnq&sz=w1200'; }"
+      >
+
+      <!-- 標題區 -->
+      <div class="royal-header">
+        <h1 class="royal-title">越南芽莊燕窩</h1>
+        <div class="royal-subtitle">尊榮試飲滿意度與需求調查</div>
+        <p class="royal-desc">
+          為提供更好的服務，請讓我們更了解您一點！<br>
+          本問卷蒐集之資訊，僅作為內部服務改善使用，<br>
+          絕不外洩亦不會作為其他用途使用，敬請放心填寫。
+        </p>
+        <p style="color: var(--burgundy); font-size: 14px; margin-top: 15px;">* 表示必填問題</p>
+      </div>
+
+      <!-- 表單本體 -->
+      <form id="royal-form" action="https://docs.google.com/forms/u/0/d/e/1FAIpQLSc9X2UIF1AEKBTazJkIsDLaXiLs2b_pwHRMhxuIOQK_lRfHzA/formResponse" method="POST">
+        
+        <!-- Google 表單原生隱藏驗證欄位 -->
+        <input type="hidden" name="fvv" value="1">
+        <input type="hidden" name="fbzx" value="-2750101226021137216">
+        <input type="hidden" name="pageHistory" value="0">
+
+        <!-- 姓名 -->
+        <div class="form-group">
+          <label class="form-label">姓名 <span class="required-mark">*</span></label>
+          <input type="text" name="entry.984783528" required class="text-input" placeholder="請輸入您的姓名">
+        </div>
+
+        <!-- 連絡電話 或 LINE帳號 -->
+        <div class="form-group">
+          <label class="form-label">連絡電話 或 LINE帳號</label>
+          <input type="text" name="entry.1416895070" class="text-input" placeholder="請輸入您的聯絡方式">
+        </div>
+
+        <!-- Q1 -->
+        <div class="form-group">
+          <label class="form-label">1. 您對本次試飲的整體滿意度？ <span class="required-mark">*</span></label>
+          <div class="options-group">
+            <label class="option-label"><input type="radio" name="entry.765993956" value="5 - 非常滿意" required> 5 - 非常滿意</label>
+            <label class="option-label"><input type="radio" name="entry.765993956" value="4 - 滿意"> 4 - 滿意</label>
+            <label class="option-label"><input type="radio" name="entry.765993956" value="3 - 普通 / 尚可"> 3 - 普通 / 尚可</label>
+            <label class="option-label"><input type="radio" name="entry.765993956" value="2 - 待改進"> 2 - 待改進</label>
+            <label class="option-label"><input type="radio" name="entry.765993956" value="1 - 非常不滿意"> 1 - 非常不滿意</label>
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="form-group">
+          <label class="form-label">2. 您對燕窩口感或風味的建議？（可複選） <span class="required-mark">*</span></label>
+          <div class="options-group">
+            <label class="option-label"><input type="checkbox" name="entry.1242522712" value="甜度剛好"> 甜度剛好</label>
+            <label class="option-label"><input type="checkbox" name="entry.1242522712" value="太甜了"> 太甜了</label>
+            <label class="option-label"><input type="checkbox" name="entry.1242522712" value="不夠甜"> 不夠甜</label>
+            <label class="option-label"><input type="checkbox" name="entry.1242522712" value="濃度飽滿"> 濃度飽滿</label>
+            <label class="option-label"><input type="checkbox" name="entry.1242522712" value="口感滑順"> 口感滑順</label>
+            <label class="option-label"><input type="checkbox" name="entry.1242522712" value="碎燕細緻"> 碎燕細緻</label>
+            <label class="option-label">
+              <input type="checkbox" name="entry.1242522712" value="__other_option__" id="q2-other-checkbox"> 其他：
+              <input type="text" name="entry.1242522712.other_option_response" class="other-text-input" onfocus="checkOther('q2-other-checkbox')">
+            </label>
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="form-group">
+          <label class="form-label">3. 後續購買燕窩意願？ <span class="required-mark">*</span></label>
+          <div class="options-group">
+            <label class="option-label"><input type="radio" name="entry.1777213751" value="有興趣，請提供報價" required> 有興趣，請提供報價</label>
+            <label class="option-label"><input type="radio" name="entry.1777213751" value="考慮中，稍後再決定"> 考慮中，稍後再決定</label>
+            <label class="option-label"><input type="radio" name="entry.1777213751" value="暫無需求"> 暫無需求</label>
+          </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="form-group">
+          <label class="form-label">4. 是否需要「代客清洗 / 代煮」服務？</label>
+          <div class="options-group">
+            <label class="option-label"><input type="radio" name="entry.845897021" value="是的，有興趣了解代煮服務"> 是的，有興趣了解代煮服務</label>
+            <label class="option-label"><input type="radio" name="entry.845897021" value="暫無需要"> 暫無需要</label>
+          </div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="form-group">
+          <label class="form-label">5. 有興趣瞭解「代購燕窩」的商品種類？</label>
+          <div class="options-group">
+            <label class="option-label"><input type="checkbox" name="entry.1835998502" value="洞燕禮盒 9~10入 100g"> 洞燕禮盒 9~10入 100g</label>
+            <label class="option-label"><input type="checkbox" name="entry.1835998502" value="屋燕禮盒 9~10入 100g"> 屋燕禮盒 9~10入 100g</label>
+            <label class="option-label"><input type="checkbox" name="entry.1835998502" value="屋燕禮盒 5入 50g"> 屋燕禮盒 5入 50g</label>
+            <label class="option-label"><input type="checkbox" name="entry.1835998502" value="暫無需要"> 暫無需要</label>
+            <label class="option-label">
+              <input type="checkbox" name="entry.1835998502" value="__other_option__" id="q5-other-checkbox"> 其他：
+              <input type="text" name="entry.1835998502.other_option_response" class="other-text-input" onfocus="checkOther('q5-other-checkbox')">
+            </label>
+          </div>
+        </div>
+
+        <!-- 其他想對我們說的話 -->
+        <div class="form-group">
+          <label class="form-label">其他想對我們說的話：</label>
+          <textarea name="entry.20378885" class="text-input" placeholder="有任何寶貴的建議或需求，歡迎在此留言..."></textarea>
+        </div>
+
+        <button type="submit" id="submit-button" class="submit-btn">呈 遞 表 單</button>
+      </form>
+    </div>
+
+    <!-- 成功送出畫面 -->
+    <div id="success-message">
+      <div style="color: var(--gold); margin-bottom: 20px;">
+        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto;">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+      </div>
+      <h2>尊榮回饋，已成功送出</h2>
+      <p>
+        感謝您撥冗留下寶貴的品鑑心得。<br><br>
+        您的回饋是我們精益求精的最佳動力，<br>
+        期待越南芽莊燕窩能再次為您獻上極致的養生饗宴！
+      </p>
+    </div>
+
+  </div>
+
+  <script>
+    // 當使用者在「其他」輸入框打字時，自動勾選前面的 checkbox
+    function checkOther(checkboxId) {
+      document.getElementById(checkboxId).checked = true;
+    }
+
+    // 使用 Fetch 背景送出，不依賴會跳轉的表單動作
+    const form = document.getElementById('royal-form');
+    
+    form.addEventListener('submit', function(e) {
+      e.preventDefault(); // 阻擋預設的跳轉行為
+      
+      const btn = document.getElementById('submit-button');
+      btn.innerText = '處 理 中 ...';
+      btn.disabled = true;
+
+      const formData = new FormData(form);
+
+      // 使用 no-cors 模式無視 Google 的跨域限制，背景悄悄送出
+      fetch(form.action, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: formData
+      })
+      .then(function(response) {
+        // 送出成功，隱藏表單並顯示感謝畫面
+        document.getElementById('form-content').style.display = 'none';
+        document.getElementById('success-message').style.display = 'block';
+        window.scrollTo(0, 0); // 捲動回最上方
+      })
+      .catch(function(error) {
+        // 若發生網路連線異常
+        alert('網路連線似乎出現問題，請檢查網路後再試一次！');
+        btn.innerText = '呈 遞 表 單';
+        btn.disabled = false;
+      });
+    });
+  </script>
+</body>
+</html>
