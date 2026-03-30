@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>越南芽莊燕窩 | 全球僅2%的頂級珍品</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700;900&family=Playfair+Display:ital,wght@0,600;1,600&display=swap');
+
+    :root {
+      --burgundy: #900020;
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --bg-dark: #050505;
+      --bg-card: #141414;
+      --text-main: #fdfbf7;
+      --text-muted: #a0a0a0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+      color: var(--text-main);
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 頂部 Hero 區塊 */
+    .hero-section {
+      position: relative;
+      width: 100%;
+      min-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 20px;
+      overflow: hidden;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .hero-bg-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.4;
+      z-index: -1;
+    }
+
+    .hero-title {
+      font-size: 48px;
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: 8px;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+    }
+
+    .hero-subtitle {
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--text-main);
+      letter-spacing: 4px;
+      margin-bottom: 30px;
+    }
+
+    .hero-divider {
+      width: 60px;
+      height: 3px;
+      background-color: var(--burgundy);
+      margin: 0 auto 30px;
+    }
+
+    /* 內容區塊共用設定 */
+    .section-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 80px 20px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: 3px;
+      margin-bottom: 15px;
+    }
+
+    .section-subtitle {
+      font-size: 18px;
+      color: var(--burgundy);
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    /* 文字段落 */
+    .royal-paragraph {
+      font-size: 18px;
+      color: var(--text-muted);
+      margin-bottom: 25px;
+      text-align: justify;
+      text-justify: inter-ideograph;
+    }
+
+    .highlight-text {
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    .gold-text {
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    /* 科學數據卡片區 (Grid) */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .info-card {
+      background-color: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 40px 30px;
+      border-radius: 4px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .info-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+      box-shadow: 0 15px 40px rgba(212, 175, 55, 0.15);
+    }
+
+    .card-icon {
+      font-size: 40px;
+      color: var(--burgundy);
+      margin-bottom: 20px;
+    }
+
+    .card-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 15px;
+      letter-spacing: 1px;
+    }
+
+    .card-desc {
+      font-size: 16px;
+      color: var(--text-muted);
+    }
+
+    /* 圖片佔位符 */
+    .image-placeholder {
+      width: 100%;
+      padding: 80px 20px;
+      background-color: var(--bg-card);
+      border: 2px dashed var(--gold);
+      color: var(--gold);
+      text-align: center;
+      font-size: 20px;
+      letter-spacing: 2px;
+      margin: 40px 0;
+    }
+
+    /* CTA 按鈕 */
+    .cta-container {
+      text-align: center;
+      margin-top: 60px;
+    }
+
+    .cta-button {
+      display: inline-block;
+      background-color: var(--gold);
+      color: #000;
+      border: 2px solid var(--gold);
+      padding: 20px 50px;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 4px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+    }
+
+    .cta-button:hover {
+      background-color: #b5952f;
+      border-color: #b5952f;
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+    }
+
+    @media (max-width: 768px) {
+      .hero-title { font-size: 32px; }
+      .hero-subtitle { font-size: 18px; }
+      .section-title { font-size: 26px; }
+      .cta-button { width: 100%; padding: 15px 20px; font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部視覺區 (Hero) -->
+  <header class="hero-section">
+    <!-- 使用先前的原圖作為背景 -->
+    <img 
+      src="https://lh3.googleusercontent.com/d/1unGP12iAYd1RPfKqggi1AYCp5WJeRLnq=w1600" 
+      alt="越南芽莊燕窩背景" 
+      class="hero-bg-image"
+      onerror="if(this.src.indexOf('thumbnail') === -1) { this.src='https://drive.google.com/thumbnail?id=1unGP12iAYd1RPfKqggi1AYCp5WJeRLnq&sz=w1600'; }"
+    >
+    <h1 class="hero-title">越南芽莊燕窩</h1>
+    <div class="hero-divider"></div>
+    <h2 class="hero-subtitle">皇室御用．全球僅 2% 的極致稀缺珍品</h2>
+  </header>
+
+  <!-- 第一區塊：價值錨點 -->
+  <section class="section-container">
+    <div class="section-header">
+      <div class="section-subtitle">極致稀缺的價值錨點</div>
+      <h2 class="section-title">傳承百年的皇室至尊</h2>
+    </div>
+    <p class="royal-paragraph">
+      放眼全球，越南燕窩的品質向來位居榜首，而<span class="gold-text">「芽莊燕窩」更是僅佔全球產量 2% 的頂尖極品</span>。芽莊擁有得天獨厚的地理環境，終年盛夏、水質純淨且海洋資源豐富，為金絲燕提供了絕佳的食物來源，造就了盞型完整、個頭厚實的頂級燕窩。
+    </p>
+    <p class="royal-paragraph">
+      翻開歷史，燕窩自古便是皇權與尊貴的象徵。相傳鄭和下西洋時，便是仰賴燕窩恢復船員元氣；而清朝慈禧太后更是無燕窩不歡。明、清兩朝帝王皆指名芽莊燕窩為<span class="highlight-text">專屬貢品</span>，賦予其「宮燕」與燕窩界「至尊」的無上稱號。這份深厚的歷史底蘊與稀缺性，完美支撐起<span class="gold-text">一盒 100 克高達兩萬元新台幣</span>的高奢定價，成就真正的芽莊沿海岩洞燕。
+    </p>
+  </section>
+
+  <!-- 第二區塊：科學數據 -->
+  <section class="section-container" style="background-color: var(--bg-card); padding: 80px 40px; border-top: 1px solid #333; border-bottom: 1px solid #333;">
+    <div class="section-header">
+      <div class="section-subtitle">無可反駁的科學數據</div>
+      <h2 class="section-title">燕窩酸與 EGF 頂級滋養</h2>
+      <p class="royal-paragraph" style="text-align: center; margin-top: 20px;">
+        除了傳奇故事，我們更為您提供理性的健康承諾。芽莊燕窩富含極高濃度的獨特活性物質：「燕窩酸（唾液酸）」與「表皮生長因子（EGF）」。
+      </p>
+    </div>
+    
+    <div class="cards-grid">
+      <!-- 卡片 1 -->
+      <div class="info-card">
+        <div class="card-icon">✧</div>
+        <h3 class="card-title">長輩與高壓族群</h3>
+        <p class="card-desc">
+          50歲後體內賀爾蒙逐漸下滑，持續補充頂級燕窩能有效<span class="gold-text">維持消化道機能、大幅提升保護力</span>，並幫助熟齡族群維持思緒靈光，是鞏固健康的最佳後盾。
+        </p>
+      </div>
+      <!-- 卡片 2 -->
+      <div class="info-card">
+        <div class="card-icon">✧</div>
+        <h3 class="card-title">愛美女性</h3>
+        <p class="card-desc">
+          燕窩酸的亮白效用高達<span class="gold-text">熊果素的 240 倍</span>！能有效調節肌膚保水度與維持彈潤，更是醫美「進廠維修」後的絕佳溫和保養修護聖品。
+        </p>
+      </div>
+      <!-- 卡片 3 -->
+      <div class="info-card">
+        <div class="card-icon">✧</div>
+        <h3 class="card-title">孕哺媽咪</h3>
+        <p class="card-desc">
+          主打「一人吃兩人補」。高濃度的燕窩酸是胎兒與嬰幼兒<span class="gold-text">網絡發育和認知發展</span>的必要關鍵營養素，其天然濃度遠勝市面一般配方奶粉。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第三區塊：職人精神 -->
+  <section class="section-container">
+    <div class="section-header">
+      <div class="section-subtitle">破解高價疑慮</div>
+      <h2 class="section-title">極限手工．成就無價珍品</h2>
+    </div>
+    <p class="royal-paragraph">
+      純淨天然的毛燕在採集與運送過程中極易破損，極其脆弱。這意味著每一盞完美呈現在您面前的燕窩，背後都隱藏著極高的耗損率與稀有性。
+    </p>
+    <p class="royal-paragraph">
+      為了保持燕盞的極致完整，專業挑毛師傅必須秉持極度耐心的<span class="gold-text">「職人精神」</span>，將毛燕浸濕後，在放大鏡下細細剔除細毛與雜質。即使是一位經驗豐富的老師傅，一天極限也<span class="highlight-text">只能挑出 7 至 8 盞燕窩</span>。這是一場耗時、耗眼力且絕對「無法被機器取代」的龐大人工成本。您所購買的，不只是一份頂級食材，更是職人心血結晶的藝術品。
+    </p>
+  </section>
+
+  <!-- 第四區塊：行動呼籲 (CTA) -->
+  <section class="section-container">
+    <div class="section-header">
+      <div class="section-subtitle">最純淨安全的健康投資</div>
+      <h2 class="section-title">溫和食補．獻給摯愛</h2>
+    </div>
+    <p class="royal-paragraph" style="text-align: center;">
+      燕窩並非速效藥劑，而是從根本溫和調養身體機能的頂級滋養品。<br>
+      不論是作為日常保養、病後補養，還是孕期養護，選擇擁有高品質蛋白質、多種胺基酸與礦物質的芽莊燕窩，<br>
+      <span class="gold-text">正是對自己與摯愛家人最純淨、最安全的頂級健康投資。</span>
+    </p>
+
+    <!-- 禮盒視覺圖佔位符 (符合系統要求) -->
+    <div class="image-placeholder">
+      
+    </div>
+
+    <!-- 連結至您先前的問卷頁面 -->
+    <div class="cta-container">
+      <a href="NTBNq.html" class="cta-button">立即預約專屬試飲</a>
+      <p style="color: var(--text-muted); font-size: 14px; margin-top: 15px;">點擊填寫試飲滿意度與需求調查</p>
+    </div>
+  </section>
+
+</body>
+</html>
